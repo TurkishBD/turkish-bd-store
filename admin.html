@@ -53,9 +53,17 @@ main{margin:10px auto}
 <input id="email" type="email" placeholder="Email address" autocomplete="username">
 <input id="password" type="password" placeholder="Password" autocomplete="current-password">
 <button onclick="login()">Login</button>
+<button class="secondary" onclick="sendPasswordRecovery()">Forgot Password?</button>
 <div id="loginMsg" class="status">Login না করলে পণ্য পরিচালনা করা যাবে না।</div>
 </div>
-
+<div class="panel hidden" id="recoveryPanel">
+<h3>নতুন Admin Password সেট করো</h3>
+<p>নতুন পাসওয়ার্ডটি দুইবার লিখো।</p>
+<input id="newPassword" type="password" placeholder="নতুন Password">
+<input id="confirmPassword" type="password" placeholder="আবার নতুন Password">
+<button onclick="updateAdminPassword()">Save New Password</button>
+<div id="recoveryMsg" class="status"></div>
+</div>
 <div id="app" class="hidden">
 
 <div class="panel">
@@ -120,7 +128,61 @@ const $=id=>document.getElementById(id);
 
 function message(t){$('msg').textContent=t}
 function loginMessage(t){$('loginMsg').textContent=t}
+let recoveryMode = false;
 
+async function sendPasswordRecovery() {
+ const email = $('email').value.trim();
+
+ if (!email) {
+  loginMessage('আগে Email address লিখো।');
+  return;
+ }
+
+ loginMessage('Recovery email পাঠানো হচ্ছে...');
+
+ const {error} = await db.auth.resetPasswordForEmail(email, {
+  redirectTo: location.origin + location.pathname
+ });
+
+ if (error) {
+  loginMessage('সমস্যা: ' + error.message);
+  return;
+ }
+
+ loginMessage('Recovery email পাঠানো হয়েছে। Inbox দেখো।');
+}
+
+async function updateAdminPassword() {
+ const password = $('newPassword').value;
+ const confirm = $('confirmPassword').value;
+
+ if (password.length < 8) {
+  $('recoveryMsg').textContent = 'কমপক্ষে ৮ অক্ষরের Password দাও।';
+  return;
+ }
+
+ if (password !== confirm) {
+  $('recoveryMsg').textContent = 'দুটি Password মিলছে না।';
+  return;
+ }
+
+ $('recoveryMsg').textContent = 'Password আপডেট হচ্ছে...';
+
+ const {error} = await db.auth.updateUser({password});
+
+ if (error) {
+  $('recoveryMsg').textContent = error.message;
+  return;
+ }
+
+ recoveryMode = false;
+ $('recoveryPanel').classList.add('hidden');
+ $('loginPanel').classList.remove('hidden');
+
+ await db.auth.signOut();
+
+ loginMessage('নতুন Password সেট হয়েছে। এখন Login করো।');
+}
 async function login(){
  loginMessage('Login হচ্ছে...');
  const {data,error}=await db.auth.signInWithPassword({
@@ -147,18 +209,39 @@ async function showApp(user){
  await loadOrders();
 }
 
-db.auth.getSession().then(({data})=>{
- if(data.session)showApp(data.session.user);
-});
+function showRecoveryForm(){
+ recoveryMode = true;
+ $('app').classList.add('hidden');
+ $('loginPanel').classList.add('hidden');
+ $('recoveryPanel').classList.remove('hidden');
+ $('recoveryMsg').textContent = 'নতুন Password সেট করো।';
+}
 
-db.auth.onAuthStateChange((event,session)=>{
- if(event==='SIGNED_OUT'){
-  $('app').classList.add('hidden');
-  $('loginPanel').classList.remove('hidden');
+db.auth.getSession().then(({data})=>{
+ const isRecovery = location.hash.includes('type=recovery') ||
+  new URLSearchParams(location.search).get('type') === 'recovery';
+
+ if(isRecovery){
+  showRecoveryForm();
+ } else if(data.session){
+  showApp(data.session.user);
  }
 });
 
-function resetForm(){
+db.auth.onAuthStateChange((event,session)=>{
+ if(event === 'PASSWORD_RECOVERY'){
+  showRecoveryForm();
+ }
+
+ if(event === 'SIGNED_OUT'){
+  $('app').classList.add('hidden');
+  if(!recoveryMode){
+   $('recoveryPanel').classList.add('hidden');
+   $('loginPanel').classList.remove('hidden');
+  }
+ }
+});
+    function resetForm(){
  editId=null;
  oldImage=null;
  ['name','price','description'].forEach(id=>$(id).value='');
