@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -67,7 +68,7 @@ footer{background:#1b2b26;color:#d8d8d0;padding:25px 6%;display:flex;justify-con
 .order-modal label{display:block;font-size:13px;font-weight:bold;margin:14px 0 6px}
 .order-modal input,.order-modal textarea,.order-modal select{width:100%;padding:12px;border:1px solid #d9d2c8;border-radius:4px;font-size:15px;background:white}
 .order-modal textarea{min-height:80px;resize:vertical}
-.order-total{background:#eee7db;padding:14px;border-radius:5px;margin:15px 0;font-size:14px;line-height:1.7}
+.order-total{background:#eee7db;padding:14px;border-radius:5px;margin:15px 0;font-size:14px;line-height:1.9}
 .order-actions{display:flex;gap:10px}
 .order-actions button{flex:1;cursor:pointer}
 .close-order{background:#fff;color:var(--ink);border:1px solid #ccc;padding:12px;border-radius:4px}
@@ -91,7 +92,9 @@ section{padding:55px 6%}
 </style>
 </head>
 <body>
+
 <div class="top">TURKISH FINDS • THOUGHTFULLY SELECTED • BANGLADESH-WIDE DELIVERY</div>
+
 <header>
 <a class="logo" href="#">TURKISH <span>BD</span></a>
 <nav>
@@ -99,11 +102,12 @@ section{padding:55px 6%}
 <a href="#categories">CATEGORIES</a>
 <a href="#products">PRODUCTS</a>
 <a href="#about">ABOUT US</a>
- <a href="#order-tracking">TRACK ORDER</a>
+<a href="#order-tracking">TRACK ORDER</a>
 <a href="#contact">CONTACT</a>
 </nav>
 <a class="btn" href="https://wa.me/8801911006859?text=Hello%20Turkish%20BD%2C%20I%20want%20to%20know%20about%20your%20products.">Chat / Order</a>
 </header>
+
 <main>
 <section class="hero" id="home">
 <div class="hero-inner">
@@ -113,6 +117,7 @@ section{padding:55px 6%}
 <a class="btn" href="#products">Explore Products</a>
 </div>
 </section>
+
 <section id="categories">
 <div class="section-head">
 <small>Shop by category</small>
@@ -129,14 +134,22 @@ section{padding:55px 6%}
 <a class="category" style="--bg:url('https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?auto=format&fit=crop&w=900&q=80')" href="#products"><h3>Skin Care</h3><span>Care for your glow ↗</span></a>
 </div>
 </section>
+
 <section id="products">
 <div class="section-head"><small>Available now</small><h2>Our Products</h2><p>Browse our latest collection. Place your order directly through our website.</p></div>
 <div id="productGrid" class="products">Loading products...</div>
 </section>
+
 <section class="about" id="about">
 <div class="about-art"></div>
-<div><small style="color:#a47b49;letter-spacing:2px">WELCOME TO TURKISH BD</small><h2>Thoughtful finds.<br>Beautiful living.</h2><p>Turkish BD brings together a variety of products sourced from Turkey, including home décor, bags, shoes, winter clothes, clothing and accessories. Browse our categories and message us to check product details, availability and delivery.</p><a class="btn" href="https://wa.me/8801911006859?text=Hello%20Turkish%20BD%2C%20I%20would%20like%20to%20know%20more.">Get in touch</a></div>
+<div>
+<small style="color:#a47b49;letter-spacing:2px">WELCOME TO TURKISH BD</small>
+<h2>Thoughtful finds.<br>Beautiful living.</h2>
+<p>Turkish BD brings together a variety of products sourced from Turkey, including home décor, bags, shoes, winter clothes, clothing and accessories. Browse our categories and message us to check product details, availability and delivery.</p>
+<a class="btn" href="https://wa.me/8801911006859?text=Hello%20Turkish%20BD%2C%20I%20would%20like%20to%20know%20more.">Get in touch</a>
+</div>
 </section>
+
 <section>
 <div class="section-head"><small>Simple shopping</small><h2>How to order</h2><p>Ordering is easy. We’ll help you with the details before you confirm.</p></div>
 <div class="steps">
@@ -145,31 +158,56 @@ section{padding:55px 6%}
 <div class="step"><b>03</b><h3>Confirmation</h3><p>We’ll contact you to confirm your order and delivery details.</p></div>
 </div>
 </section>
+
 <section class="contact" id="contact">
-<div class="section-head"><small style="color:#e5c79e">We’re here to help</small><h2>Let’s find your next favourite.</h2><p>For product details, availability and orders, message Turkish BD on WhatsApp.</p><a class="btn" href="https://wa.me/8801911006859?text=Hello%20Turkish%20BD%2C%20I%20want%20to%20place%20an%20order.">WhatsApp: 01911-006859</a></div>
+<div class="section-head">
+<small style="color:#e5c79e">We’re here to help</small>
+<h2>Let’s find your next favourite.</h2>
+<p>For product details, availability and orders, message Turkish BD on WhatsApp.</p>
+<a class="btn" href="https://wa.me/8801911006859?text=Hello%20Turkish%20BD%2C%20I%20want%20to%20place%20an%20order.">WhatsApp: 01911-006859</a>
+</div>
 </section>
 </main>
-<footer><span>© 2026 Turkish BD. All rights reserved.</span><span>Turkish finds, delivered with love.</span></footer>
+
+<footer>
+<span>© 2026 Turkish BD. All rights reserved.</span>
+<span>Turkish finds, delivered with love.</span>
+</footer>
+
 <a class="wa" href="https://wa.me/8801911006859?text=Hello%20Turkish%20BD%2C%20I%20need%20help.">WhatsApp Us</a>
 
-<!-- Order Form Modal -->
+<!-- ORDER FORM MODAL -->
 <div class="order-overlay" id="orderOverlay">
 <div class="order-modal">
 <h2>Place Your Order</h2>
 <div class="sub">Please enter your details to place an order.</div>
+
 <form id="orderForm">
 <label>Product</label>
 <input id="orderProduct" readonly>
+
 <label>Your Name</label>
 <input id="customerName" required placeholder="Enter your full name">
+
 <label>Phone Number</label>
 <input id="customerPhone" required inputmode="tel" placeholder="01XXXXXXXXX">
+
 <label>Delivery Address</label>
 <textarea id="customerAddress" required placeholder="House, road, area, district"></textarea>
+
+<label>Delivery Area</label>
+<select id="deliveryZone" required>
+<option value="">Select your delivery area</option>
+<option value="Dhaka">Inside Dhaka</option>
+<option value="Outside Dhaka">Outside Dhaka</option>
+</select>
+
 <label>Quantity</label>
-<input id="orderQuantity" type="number" min="1" value="1" required>
+<input id="orderQuantity" type="number" min="1" step="1" value="1" required>
+
 <div class="order-total" id="orderTotal">Product total: ৳0</div>
 <div class="order-message" id="orderMessage"></div>
+
 <div class="order-actions">
 <button class="btn" id="submitOrder" type="submit">Submit Order</button>
 <button class="close-order" type="button" onclick="closeOrderForm()">Close</button>
@@ -177,6 +215,7 @@ section{padding:55px 6%}
 </form>
 </div>
 </div>
+
 <script>
 const SB_URL='https://irkwdmfuovgoqdgaqjgp.supabase.co';
 const SB_KEY='sb_publishable_CH-0_kEUl_SjEa647yoPmg_iBxZGsCH';
@@ -188,14 +227,34 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({
 
 let selectedProduct=null;
 
+function getDeliveryCharge(){
+ if(!selectedProduct)return 0;
+
+ const zone=document.getElementById('deliveryZone').value;
+ if(!zone)return 0;
+
+ const custom=selectedProduct.delivery_charge;
+
+ if(custom!==null && custom!==undefined && custom!==''){
+  const amount=Number(custom);
+  if(Number.isFinite(amount) && amount>=0)return amount;
+ }
+
+ return zone==='Dhaka'?80:150;
+}
+
 function openOrderForm(p){
  if(!p.in_stock)return;
+
  selectedProduct=p;
+
  document.getElementById('orderProduct').value=p.name;
  document.getElementById('orderQuantity').value=1;
+ document.getElementById('deliveryZone').value='';
  document.getElementById('orderMessage').textContent='';
  document.getElementById('submitOrder').disabled=false;
  document.getElementById('submitOrder').textContent='Submit Order';
+
  updateOrderTotal();
  document.getElementById('orderOverlay').classList.add('show');
 }
@@ -206,14 +265,29 @@ function closeOrderForm(){
 
 function updateOrderTotal(){
  if(!selectedProduct)return;
- const qty=Math.max(1,Number(document.getElementById('orderQuantity').value)||1);
- const total=Number(selectedProduct.price)*qty;
+
+ const qty=Math.max(1,Math.floor(Number(document.getElementById('orderQuantity').value)||1));
+ const price=Number(selectedProduct.price)||0;
+ const productTotal=price*qty;
+ const zone=document.getElementById('deliveryZone').value;
+ const deliveryCharge=getDeliveryCharge();
+ const grandTotal=productTotal+deliveryCharge;
+
+ let deliveryText='Please select your delivery area';
+
+ if(zone){
+  deliveryText='৳'+deliveryCharge.toLocaleString('en-BD');
+ }
+
  document.getElementById('orderTotal').innerHTML=
- 'Product total: ৳'+total.toLocaleString('en-BD')+
- '<br><small>Delivery charge: Dhaka ৳80 / Outside Dhaka ৳150 (confirmed separately)</small>';
+ '<b>Product total:</b> ৳'+productTotal.toLocaleString('en-BD')+
+ '<br><b>Delivery charge:</b> '+deliveryText+
+ '<br><hr style="border:0;border-top:1px solid #d9d2c8;margin:8px 0;">'+
+ '<b>Grand total:</b> ৳'+(zone?grandTotal:productTotal).toLocaleString('en-BD');
 }
 
 document.getElementById('orderQuantity').addEventListener('input',updateOrderTotal);
+document.getElementById('deliveryZone').addEventListener('change',updateOrderTotal);
 
 document.getElementById('orderOverlay').addEventListener('click',function(e){
  if(e.target===this)closeOrderForm();
@@ -227,13 +301,14 @@ async function loadProducts(){
  .order('created_at',{ascending:false});
 
  if(error){
- box.textContent='Products are temporarily unavailable. Please contact us on WhatsApp.';
- return;
+  console.error(error);
+  box.textContent='Products are temporarily unavailable. Please contact us on WhatsApp.';
+  return;
  }
 
  if(!data||!data.length){
- box.textContent='New products are coming soon. Please check back!';
- return;
+  box.textContent='New products are coming soon. Please check back!';
+  return;
  }
 
  box.innerHTML=data.map(p=>`
@@ -251,6 +326,7 @@ async function loadProducts(){
  data-product-name="${esc(p.name)}"
  data-product-price="${esc(p.price)}"
  data-product-stock="${p.in_stock}"
+ data-product-delivery="${p.delivery_charge??''}"
  onclick="openOrderFormFromButton(this)">
  ${p.in_stock?'Order Now':'Out of Stock'}
  </button>
@@ -260,10 +336,13 @@ async function loadProducts(){
 }
 
 function openOrderFormFromButton(button){
+ const rawDelivery=button.dataset.productDelivery;
+
  openOrderForm({
- name:button.dataset.productName,
- price:Number(button.dataset.productPrice),
- in_stock:button.dataset.productStock==='true'
+  name:button.dataset.productName,
+  price:Number(button.dataset.productPrice),
+  in_stock:button.dataset.productStock==='true',
+  delivery_charge:rawDelivery===''?null:Number(rawDelivery)
  });
 }
 
@@ -275,151 +354,163 @@ document.getElementById('orderForm').addEventListener('submit',async function(e)
  const name=document.getElementById('customerName').value.trim();
  const phone=document.getElementById('customerPhone').value.trim();
  const address=document.getElementById('customerAddress').value.trim();
- const qty=Math.max(1,Number(document.getElementById('orderQuantity').value)||1);
+ const zone=document.getElementById('deliveryZone').value;
+ const qty=Math.max(1,Math.floor(Number(document.getElementById('orderQuantity').value)||1));
  const price=Number(selectedProduct.price);
- const total=price*qty;
+ const productTotal=price*qty;
+ const deliveryCharge=getDeliveryCharge();
+ const grandTotal=productTotal+deliveryCharge;
 
  const message=document.getElementById('orderMessage');
  const button=document.getElementById('submitOrder');
 
-  message.textContent='Submitting your order...';
- button.disabled=true;
-
-
- const trackingCode = 'TB-' + crypto.randomUUID()
-   .replace(/-/g, '')
-   .slice(0, 12)
-   .toUpperCase();
-
- const order={
- customer_name:name,
- phone:phone,
- address:address,
- product_name:selectedProduct.name,
- quantity:qty,
- total:total,
- status:'Pending',
- tracking_code:trackingCode
- };
-
- const {data,error}=await db.from('orders').insert([order]);
-
- if(error){
- console.error(error);
- message.textContent='Order failed: '+error.message;
- button.disabled=false;
- return;
+ if(!zone){
+  message.textContent='Please select your delivery area.';
+  return;
  }
 
- 
+ if(!name||!phone||!address||!Number.isFinite(price)||price<0){
+  message.textContent='Please check your information and try again.';
+  return;
+ }
 
-message.innerHTML = `
-  <div style="background:#f7f3eb;padding:22px;border-radius:10px;text-align:center;color:#263b36;margin-top:15px;">
-    <h2 style="margin:0 0 10px;">🎉 Order Confirmed!</h2>
+ message.textContent='Submitting your order...';
+ button.disabled=true;
+
+ const trackingCode='TB-'+crypto.randomUUID()
+  .replace(/-/g,'')
+  .slice(0,12)
+  .toUpperCase();
+
+ const order={
+  customer_name:name,
+  phone:phone,
+  address:address,
+  product_name:selectedProduct.name,
+  quantity:qty,
+  total:productTotal,
+  delivery_charge:deliveryCharge,
+  delivery_zone:zone,
+  status:'Pending',
+  tracking_code:trackingCode
+ };
+
+ try{
+  const {error}=await db.from('orders').insert([order]);
+
+  if(error)throw error;
+
+  message.innerHTML=`
+   <div style="background:#f7f3eb;padding:22px;border-radius:10px;text-align:center;color:#263b36;margin-top:15px;">
+    <h2 style="margin:0 0 10px;">🎉 Order Submitted!</h2>
     <p>Your order has been submitted successfully.</p>
+    <p><b>Product total:</b> ৳${productTotal.toLocaleString('en-BD')}</p>
+    <p><b>Delivery charge:</b> ৳${deliveryCharge.toLocaleString('en-BD')}</p>
+    <p><b>Grand total:</b> ৳${grandTotal.toLocaleString('en-BD')}</p>
     <p style="margin-bottom:8px;">Your Tracking Code:</p>
-    <div id="customerTrackingCode" style="font-size:22px;font-weight:bold;letter-spacing:2px;background:white;padding:14px;border-radius:6px;">
-      ${trackingCode}
+    <div style="font-size:22px;font-weight:bold;letter-spacing:2px;background:white;padding:14px;border-radius:6px;">
+     ${esc(trackingCode)}
     </div>
     <button type="button" id="copyTrackingCode" style="background:#263b36;color:white;padding:12px 22px;border:0;border-radius:5px;margin-top:12px;cursor:pointer;">
-      COPY TRACKING CODE
+     COPY TRACKING CODE
     </button>
     <p style="font-size:13px;margin-top:12px;">Please save this code to track your order later.</p>
-  </div>
-`;
+   </div>
+  `;
 
-document.getElementById('copyTrackingCode').addEventListener('click', async function(){
-  try {
+  document.getElementById('copyTrackingCode').addEventListener('click',async function(){
+   try{
     await navigator.clipboard.writeText(trackingCode);
-    this.textContent = 'COPIED!';
-  } catch(error) {
-    this.textContent = 'Please copy the code manually';
-  }
-});
+    this.textContent='COPIED!';
+   }catch(error){
+    this.textContent='Please copy the code manually';
+   }
+  });
 
+  button.textContent='Order Submitted';
+  this.reset();
 
- 
-button.textContent = 'Order Submitted';
-this.reset();
-
+ }catch(error){
+  console.error(error);
+  message.textContent='Order failed: '+(error.message||'Please try again.');
+  button.disabled=false;
+  button.textContent='Submit Order';
+ }
 });
 
 loadProducts();
-
 </script>
+
 <!-- CUSTOMER ORDER TRACKING -->
 <section id="order-tracking" style="padding:55px 6%;background:#eee7db;">
-  <div style="max-width:520px;margin:auto;background:#fffdf9;padding:28px;border-radius:8px;border:1px solid #e5dac8;">
-    <div style="text-align:center;">
-      <small style="letter-spacing:2px;color:#b58a55;">TURKISH BD</small>
-      <h2 style="font-family:Georgia,serif;font-size:32px;color:#263b36;margin:12px 0;">Track Your Order</h2>
-      <p style="font-size:14px;color:#716f67;line-height:1.7;">Enter your tracking code and phone number to check your order status.</p>
-    </div>
+<div style="max-width:520px;margin:auto;background:#fffdf9;padding:28px;border-radius:8px;border:1px solid #e5dac8;">
+<div style="text-align:center;">
+<small style="letter-spacing:2px;color:#b58a55;">TURKISH BD</small>
+<h2 style="font-family:Georgia,serif;font-size:32px;color:#263b36;margin:12px 0;">Track Your Order</h2>
+<p style="font-size:14px;color:#716f67;line-height:1.7;">Enter your tracking code and phone number to check your order status.</p>
+</div>
 
-    <label style="display:block;margin:18px 0 6px;font-size:13px;font-weight:bold;">Tracking Code</label>
-    <input id="trackCode" placeholder="Enter your tracking code"
-      style="width:100%;padding:13px;border:1px solid #d9d2c8;border-radius:4px;font-size:15px;">
+<label style="display:block;margin:18px 0 6px;font-size:13px;font-weight:bold;">Tracking Code</label>
+<input id="trackCode" placeholder="Enter your tracking code" style="width:100%;padding:13px;border:1px solid #d9d2c8;border-radius:4px;font-size:15px;">
 
-    <label style="display:block;margin:18px 0 6px;font-size:13px;font-weight:bold;">Phone Number</label>
-    <input id="trackPhone" type="tel" inputmode="tel" placeholder="Enter your order phone number"
-      style="width:100%;padding:13px;border:1px solid #d9d2c8;border-radius:4px;font-size:15px;">
+<label style="display:block;margin:18px 0 6px;font-size:13px;font-weight:bold;">Phone Number</label>
+<input id="trackPhone" type="tel" inputmode="tel" placeholder="Enter your order phone number" style="width:100%;padding:13px;border:1px solid #d9d2c8;border-radius:4px;font-size:15px;">
 
-    <button id="trackButton" type="button"
-      style="width:100%;margin-top:20px;padding:14px;background:#263b36;color:white;border:0;border-radius:4px;font-size:14px;letter-spacing:1px;cursor:pointer;">
-      TRACK ORDER
-    </button>
+<button id="trackButton" type="button" style="width:100%;margin-top:20px;padding:14px;background:#263b36;color:white;border:0;border-radius:4px;font-size:14px;letter-spacing:1px;cursor:pointer;">
+TRACK ORDER
+</button>
 
-    <div id="trackResult" style="margin-top:20px;"></div>
-  </div>
+<div id="trackResult" style="margin-top:20px;"></div>
+</div>
 </section>
 
 <script>
-document.getElementById('trackButton').addEventListener('click', async function(){
-  const code = document.getElementById('trackCode').value.trim();
-  const phone = document.getElementById('trackPhone').value.trim();
-  const result = document.getElementById('trackResult');
-  const button = this;
+document.getElementById('trackButton').addEventListener('click',async function(){
+ const code=document.getElementById('trackCode').value.trim();
+ const phone=document.getElementById('trackPhone').value.trim();
+ const result=document.getElementById('trackResult');
+ const button=this;
 
-  if(!code || !phone){
-    result.innerHTML='<p style="color:#a33;text-align:center;">Please enter both tracking code and phone number.</p>';
-    return;
-  }
+ if(!code||!phone){
+  result.innerHTML='<p style="color:#a33;text-align:center;">Please enter both tracking code and phone number.</p>';
+  return;
+ }
 
-  button.disabled=true;
-  button.textContent='CHECKING...';
-  result.innerHTML='';
+ button.disabled=true;
+ button.textContent='CHECKING...';
+ result.innerHTML='';
 
-  const {data,error}=await db.rpc('track_customer_order',{
-    p_tracking_code:code,
-    p_phone:phone
-  });
+ const {data,error}=await db.rpc('track_customer_order',{
+  p_tracking_code:code,
+  p_phone:phone
+ });
 
-  button.disabled=false;
-  button.textContent='TRACK ORDER';
+ button.disabled=false;
+ button.textContent='TRACK ORDER';
 
-  if(error){
-    console.error(error);
-    result.innerHTML='<p style="color:#a33;text-align:center;">Unable to check your order right now. Please try again.</p>';
-    return;
-  }
+ if(error){
+  console.error(error);
+  result.innerHTML='<p style="color:#a33;text-align:center;">Unable to check your order right now. Please try again.</p>';
+  return;
+ }
 
-  if(!data || !data.length){
-    result.innerHTML='<p style="color:#a33;text-align:center;">Order not found. Please check your tracking code and phone number.</p>';
-    return;
-  }
+ if(!data||!data.length){
+  result.innerHTML='<p style="color:#a33;text-align:center;">Order not found. Please check your tracking code and phone number.</p>';
+  return;
+ }
 
-  const order=data[0];
-  const status=order.status||'Pending';
+ const order=data[0];
+ const status=order.status||'Pending';
 
-  result.innerHTML=`
-    <div style="background:#f7f3eb;padding:18px;border-radius:5px;color:#263b36;">
-      <h3 style="margin:0 0 12px;font-family:Georgia,serif;">Order Details</h3>
-      <p><b>Product:</b> ${esc(order.product_name)}</p>
-      <p><b>Quantity:</b> ${esc(order.quantity)}</p>
-      <p><b>Status:</b> <span style="color:#b58a55;font-weight:bold;">${esc(status)}</span></p>
-      <p><b>Order Date:</b> ${new Date(order.created_at).toLocaleDateString('en-BD')}</p>
-    </div>
-  `;
+ result.innerHTML=`
+ <div style="background:#f7f3eb;padding:18px;border-radius:5px;color:#263b36;">
+  <h3 style="margin:0 0 12px;font-family:Georgia,serif;">Order Details</h3>
+  <p><b>Product:</b> ${esc(order.product_name)}</p>
+  <p><b>Quantity:</b> ${esc(order.quantity)}</p>
+  <p><b>Status:</b> <span style="color:#b58a55;font-weight:bold;">${esc(status)}</span></p>
+  <p><b>Order Date:</b> ${new Date(order.created_at).toLocaleDateString('en-BD')}</p>
+ </div>
+ `;
 });
 </script>
 
