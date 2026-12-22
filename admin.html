@@ -28,9 +28,11 @@ small,.muted{color:#666;line-height:1.6}
 .order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .order-id{color:#777;font-size:13px}
 .order-total{font-size:18px;font-weight:bold;color:#173c32}
+.grand-total{font-size:20px;font-weight:bold;color:#173c32;border-top:1px solid #ddd;padding-top:9px;margin-top:9px!important}
 .order-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
 .order-actions select{max-width:220px;margin:0}
 .empty{padding:18px;text-align:center;color:#777}
+.note{font-size:13px;color:#666;line-height:1.6}
 @media(max-width:500px){
 main{margin:10px auto}
 .panel{padding:12px}
@@ -56,14 +58,16 @@ main{margin:10px auto}
 <button class="secondary" onclick="sendPasswordRecovery()">Forgot Password?</button>
 <div id="loginMsg" class="status">Login না করলে পণ্য পরিচালনা করা যাবে না।</div>
 </div>
+
 <div class="panel hidden" id="recoveryPanel">
 <h3>নতুন Admin Password সেট করো</h3>
 <p>নতুন পাসওয়ার্ডটি দুইবার লিখো।</p>
-<input id="newPassword" type="password" placeholder="নতুন Password">
-<input id="confirmPassword" type="password" placeholder="আবার নতুন Password">
+<input id="newPassword" type="password" placeholder="নতুন Password" autocomplete="new-password">
+<input id="confirmPassword" type="password" placeholder="আবার নতুন Password" autocomplete="new-password">
 <button onclick="updateAdminPassword()">Save New Password</button>
-<div id="recoveryMsg" class="status"></div>
+<div id="recoveryMsg" class="status">নতুন Password সেট করো।</div>
 </div>
+
 <div id="app" class="hidden">
 
 <div class="panel">
@@ -74,6 +78,7 @@ main{margin:10px auto}
 
 <div class="panel">
 <h3>নতুন পণ্য যোগ / সম্পাদনা</h3>
+
 <input id="name" placeholder="পণ্যের নাম">
 
 <select id="category">
@@ -87,7 +92,13 @@ main{margin:10px auto}
 </select>
 
 <input id="price" placeholder="দাম (টাকা)" type="number" min="0" step="0.01">
+
 <textarea id="description" placeholder="পণ্যের বিবরণ"></textarea>
+
+<label for="deliveryCharge"><b>এই পণ্যের Delivery Charge (ঐচ্ছিক)</b></label>
+<input id="deliveryCharge" type="number" min="0" step="1" placeholder="যেমন: 200">
+<p class="note">এখানে চার্জ দিলে সেটিই প্রযোজ্য হবে। খালি রাখলে Dhaka ৳80 এবং Outside Dhaka ৳150 স্বয়ংক্রিয়ভাবে ব্যবহার হবে।</p>
+
 <input id="photo" type="file" accept="image/*">
 
 <select id="stock">
@@ -124,76 +135,96 @@ const SUPABASE_ANON_KEY='sb_publishable_CH-0_kEUl_SjEa647yoPmg_iBxZGsCH';
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
 
 let editId=null,oldImage=null;
+let recoveryMode=false;
 const $=id=>document.getElementById(id);
 
 function message(t){$('msg').textContent=t}
 function loginMessage(t){$('loginMsg').textContent=t}
-let recoveryMode = false;
 
-async function sendPasswordRecovery() {
- const email = $('email').value.trim();
+async function sendPasswordRecovery(){
+ const email=$('email').value.trim();
 
- if (!email) {
+ if(!email){
   loginMessage('আগে Email address লিখো।');
   return;
  }
 
  loginMessage('Recovery email পাঠানো হচ্ছে...');
 
- const {error} = await db.auth.resetPasswordForEmail(email, {
-  redirectTo: location.origin + location.pathname
+ const {error}=await db.auth.resetPasswordForEmail(email,{
+  redirectTo:location.origin+location.pathname
  });
 
- if (error) {
-  loginMessage('সমস্যা: ' + error.message);
+ if(error){
+  loginMessage('সমস্যা: '+error.message);
   return;
  }
 
- loginMessage('Recovery email পাঠানো হয়েছে। Inbox দেখো।');
+ loginMessage('Recovery email পাঠানো হয়েছে। Inbox ও Spam folder দেখো।');
 }
 
-async function updateAdminPassword() {
- const password = $('newPassword').value;
- const confirm = $('confirmPassword').value;
+async function updateAdminPassword(){
+ const password=$('newPassword').value;
+ const confirm=$('confirmPassword').value;
 
- if (password.length < 8) {
-  $('recoveryMsg').textContent = 'কমপক্ষে ৮ অক্ষরের Password দাও।';
+ if(password.length<8){
+  $('recoveryMsg').textContent='কমপক্ষে ৮ অক্ষরের Password দাও।';
   return;
  }
 
- if (password !== confirm) {
-  $('recoveryMsg').textContent = 'দুটি Password মিলছে না।';
+ if(password!==confirm){
+  $('recoveryMsg').textContent='দুটি Password মিলছে না।';
   return;
  }
 
- $('recoveryMsg').textContent = 'Password আপডেট হচ্ছে...';
+ $('recoveryMsg').textContent='Password আপডেট হচ্ছে...';
 
- const {error} = await db.auth.updateUser({password});
+ const {error}=await db.auth.updateUser({password});
 
- if (error) {
-  $('recoveryMsg').textContent = error.message;
+ if(error){
+  $('recoveryMsg').textContent='Password আপডেট হয়নি: '+error.message;
   return;
  }
 
+ recoveryMode=false;
  await db.auth.signOut();
 
-recoveryMode = false;
-$('recoveryPanel').classList.add('hidden');
-$('loginPanel').classList.remove('hidden');
-loginMessage('নতুন Password সেট হয়েছে। এখন Login করো।');}
+ $('recoveryPanel').classList.add('hidden');
+ $('loginPanel').classList.remove('hidden');
+ $('newPassword').value='';
+ $('confirmPassword').value='';
+ $('password').value='';
+
+ loginMessage('নতুন Password সেট হয়েছে। এখন নতুন Password দিয়ে Login করো।');
+}
+
+function showRecoveryForm(){
+ recoveryMode=true;
+ $('app').classList.add('hidden');
+ $('loginPanel').classList.add('hidden');
+ $('recoveryPanel').classList.remove('hidden');
+ $('recoveryMsg').textContent='নতুন Password সেট করো।';
+}
 
 async function login(){
  loginMessage('Login হচ্ছে...');
+
  const {data,error}=await db.auth.signInWithPassword({
   email:$('email').value.trim(),
   password:$('password').value
  });
- if(error){loginMessage('Login হয়নি: '+error.message);return}
+
+ if(error){
+  loginMessage('Login হয়নি: '+error.message);
+  return;
+ }
+
  await showApp(data.user);
 }
 
 async function logout(){
  await db.auth.signOut();
+ recoveryMode=false;
  $('app').classList.add('hidden');
  $('loginPanel').classList.remove('hidden');
  loginMessage('Logout হয়েছে।');
@@ -201,49 +232,49 @@ async function logout(){
 
 async function showApp(user){
  $('loginPanel').classList.add('hidden');
+ $('recoveryPanel').classList.add('hidden');
  $('app').classList.remove('hidden');
  $('who').textContent='Logged in: '+user.email;
+
  await migrateOldProducts();
  await draw();
  await loadOrders();
 }
 
-function showRecoveryForm(){
- recoveryMode = true;
- $('app').classList.add('hidden');
- $('loginPanel').classList.add('hidden');
- $('recoveryPanel').classList.remove('hidden');
- $('recoveryMsg').textContent = 'নতুন Password সেট করো।';
-}
-
-db.auth.getSession().then(({data})=>{
- const isRecovery = location.hash.includes('type=recovery') ||
-  new URLSearchParams(location.search).get('type') === 'recovery';
-
- if(isRecovery){
-  showRecoveryForm();
- } else if(data.session){
-  showApp(data.session.user);
- }
-});
-
 db.auth.onAuthStateChange((event,session)=>{
- if(event === 'PASSWORD_RECOVERY'){
+ if(event==='PASSWORD_RECOVERY'){
   showRecoveryForm();
  }
 
- if(event === 'SIGNED_OUT'){
+ if(event==='SIGNED_OUT'){
   $('app').classList.add('hidden');
+
   if(!recoveryMode){
    $('recoveryPanel').classList.add('hidden');
    $('loginPanel').classList.remove('hidden');
   }
  }
 });
-    function resetForm(){
+
+db.auth.getSession().then(({data,error})=>{
+ if(error)return;
+
+ const isRecovery=location.hash.includes('type=recovery')||
+  new URLSearchParams(location.search).get('type')==='recovery';
+
+ if(isRecovery){
+  showRecoveryForm();
+ }else if(data.session){
+  showApp(data.session.user);
+ }
+});
+
+function resetForm(){
  editId=null;
  oldImage=null;
- ['name','price','description'].forEach(id=>$(id).value='');
+
+ ['name','price','description','deliveryCharge'].forEach(id=>$(id).value='');
+
  $('photo').value='';
  $('stock').value='true';
  $('category').value='Home Decor';
@@ -255,7 +286,9 @@ async function uploadImage(fileOrData){
  if(typeof fileOrData==='string'&&fileOrData.startsWith('data:')){
   const res=await fetch(fileOrData);
   const blob=await res.blob();
-  file=new File([blob],'product-'+Date.now()+'.jpg',{type:blob.type||'image/jpeg'});
+  file=new File([blob],'product-'+Date.now()+'.jpg',{
+   type:blob.type||'image/jpeg'
+  });
  }
 
  if(!file)return null;
@@ -267,7 +300,10 @@ async function uploadImage(fileOrData){
  const path=Date.now()+'-'+crypto.randomUUID()+'.'+ext;
 
  const {error}=await db.storage.from('product-images')
-  .upload(path,file,{upsert:false,contentType:file.type||'image/jpeg'});
+  .upload(path,file,{
+   upsert:false,
+   contentType:file.type||'image/jpeg'
+  });
 
  if(error)throw error;
 
@@ -278,10 +314,22 @@ async function saveProduct(){
  try{
   const name=$('name').value.trim();
   const price=Number($('price').value);
+  const deliveryInput=$('deliveryCharge').value.trim();
 
-  if(!name||!$('price').value||!Number.isFinite(price)){
+  if(!name||$('price').value===''||!Number.isFinite(price)||price<0){
    message('পণ্যের নাম ও সঠিক দাম দিন।');
    return;
+  }
+
+  let delivery_charge=null;
+
+  if(deliveryInput!==''){
+   delivery_charge=Number(deliveryInput);
+
+   if(!Number.isFinite(delivery_charge)||delivery_charge<0){
+    message('সঠিক Delivery Charge দিন।');
+    return;
+   }
   }
 
   message('পণ্য Save হচ্ছে...');
@@ -297,13 +345,17 @@ async function saveProduct(){
    price,
    description:$('description').value,
    image_url,
-   in_stock:$('stock').value==='true'
+   in_stock:$('stock').value==='true',
+   delivery_charge
   };
 
   let result;
 
-  if(editId)result=await db.from('products').update(row).eq('id',editId);
-  else result=await db.from('products').insert(row);
+  if(editId){
+   result=await db.from('products').update(row).eq('id',editId);
+  }else{
+   result=await db.from('products').insert(row);
+  }
 
   if(result.error)throw result.error;
 
@@ -317,9 +369,13 @@ async function saveProduct(){
 }
 
 async function editProduct(id){
- const {data,error}=await db.from('products').select('*').eq('id',id).single();
+ const {data,error}=await db.from('products')
+  .select('*').eq('id',id).single();
 
- if(error){message(error.message);return}
+ if(error){
+  message(error.message);
+  return;
+ }
 
  editId=id;
  oldImage=data.image_url;
@@ -328,6 +384,7 @@ async function editProduct(id){
  $('category').value=data.category;
  $('price').value=data.price;
  $('description').value=data.description||'';
+ $('deliveryCharge').value=data.delivery_charge??'';
  $('stock').value=String(data.in_stock!==false);
  $('photo').value='';
 
@@ -358,6 +415,13 @@ function esc(s){
  }[m]));
 }
 
+function productDeliveryText(charge){
+ if(charge!==null&&charge!==undefined&&charge!==''){
+  return '৳'+Number(charge).toLocaleString('en-BD')+' (Custom)';
+ }
+ return 'Dhaka ৳80 / Outside Dhaka ৳150';
+}
+
 async function draw(){
  const {data,error}=await db.from('products')
   .select('*').order('created_at',{ascending:false});
@@ -372,10 +436,11 @@ async function draw(){
    ${p.image_url?`<img src="${esc(p.image_url)}" alt="">`:''}
    <div class="details">
     <b>${esc(p.name)}</b> — ৳${esc(p.price)}<br>
-    <small>${esc(p.category)} · ${p.in_stock?'In stock':'Out of stock'}</small>
+    <small>${esc(p.category)} · ${p.in_stock?'In stock':'Out of stock'}</small><br>
+    <small>Delivery: ${esc(productDeliveryText(p.delivery_charge))}</small>
    </div>
-   <button onclick="editProduct(${p.id})">Edit</button>
-   <button class="danger" onclick="deleteProduct(${p.id})">Delete</button>
+   <button onclick="editProduct(${Number(p.id)})">Edit</button>
+   <button class="danger" onclick="deleteProduct(${Number(p.id)})">Delete</button>
   </div>
  `).join(''):'কোনো পণ্য যোগ করা হয়নি';
 }
@@ -384,6 +449,7 @@ async function migrateOldProducts(){
  if(localStorage.getItem('turkishBD_supabase_migrated_v1'))return;
 
  let old=[];
+
  try{
   old=JSON.parse(localStorage.getItem('turkishBD_products_v1')||'[]');
  }catch(e){}
@@ -397,7 +463,8 @@ async function migrateOldProducts(){
 
  for(const p of old){
   const {data:found}=await db.from('products')
-   .select('id').eq('name',p.name).eq('price',Number(p.price)||0).limit(1);
+   .select('id').eq('name',p.name)
+   .eq('price',Number(p.price)||0).limit(1);
 
   if(found&&found.length)continue;
 
@@ -417,13 +484,14 @@ async function migrateOldProducts(){
    price:Number(p.price)||0,
    description:p.description||'',
    image_url,
-   in_stock:p.stock!=='Out of stock'
+   in_stock:p.stock!=='Out of stock',
+   delivery_charge:null
   };
 
   const {error}=await db.from('products').insert(row);
 
   if(error){
-   message('আগের পণ্য স্থানান্তর থেমেছে: '+error.message+'। আবার Login করে চেষ্টা করা যাবে।');
+   message('আগের পণ্য স্থানান্তর থেমেছে: '+error.message);
    return;
   }
  }
@@ -432,9 +500,7 @@ async function migrateOldProducts(){
  message('আগের পণ্যগুলোও Supabase-এ নেওয়া হয়েছে।');
 }
 
-/* =========================
-   CUSTOMER ORDERS
-========================= */
+/* CUSTOMER ORDERS */
 
 const orderStatuses=[
  'Pending',
@@ -452,7 +518,21 @@ function statusLabel(s){
   Delivered:'ডেলিভারি সম্পন্ন',
   Cancelled:'বাতিল'
  };
+
  return labels[s]||s;
+}
+
+function getOrderDeliveryCharge(o){
+ if(o.delivery_charge!==null&&
+    o.delivery_charge!==undefined&&
+    o.delivery_charge!==''){
+  return Number(o.delivery_charge);
+ }
+
+ if(o.delivery_zone==='Dhaka')return 80;
+ if(o.delivery_zone==='Outside Dhaka')return 150;
+
+ return null;
 }
 
 async function loadOrders(){
@@ -463,8 +543,7 @@ async function loadOrders(){
  box.innerHTML='';
 
  const {data,error}=await db.from('orders')
-  .select('*')
-  .order('created_at',{ascending:false});
+  .select('*').order('created_at',{ascending:false});
 
  if(error){
   statusBox.textContent='অর্ডার লোড হয়নি: '+error.message;
@@ -478,7 +557,12 @@ async function loadOrders(){
   return;
  }
 
- box.innerHTML=data.map(o=>`
+ box.innerHTML=data.map(o=>{
+  const productTotal=Number(o.total||0);
+  const delivery=getOrderDeliveryCharge(o);
+  const grandTotal=delivery===null?null:productTotal+delivery;
+
+  return `
   <div class="order-card">
    <div class="order-top">
     <h4>অর্ডার #${esc(o.id)}</h4>
@@ -490,20 +574,26 @@ async function loadOrders(){
    <p><b>ঠিকানা:</b> ${esc(o.address)}</p>
    <p><b>পণ্য:</b> ${esc(o.product_name)}</p>
    <p><b>পরিমাণ:</b> ${esc(o.quantity)}</p>
-   <p class="order-total">পণ্যের মোট: ৳${Number(o.total||0).toLocaleString('en-BD')}</p>
-   <p><b>ডেলিভারি চার্জ:</b> পরে নিশ্চিত করতে হবে</p>
+   <p><b>Delivery Area:</b> ${esc(o.delivery_zone||'পুরোনো অর্ডার')}</p>
+
+   <p>পণ্যের মোট: ৳${productTotal.toLocaleString('en-BD')}</p>
+   <p>ডেলিভারি চার্জ: ${delivery===null?'পরে নিশ্চিত করতে হবে':'৳'+delivery.toLocaleString('en-BD')}</p>
+
+   <p class="grand-total">সর্বমোট: ${grandTotal===null?'ডেলিভারি চার্জ নিশ্চিত হলে হিসাব হবে':'৳'+grandTotal.toLocaleString('en-BD')}</p>
+
    ${o.notes?`<p><b>নোট:</b> ${esc(o.notes)}</p>`:''}
 
    <div class="order-actions">
-    <select id="status-${o.id}">
+    <select id="status-${esc(o.id)}">
      ${orderStatuses.map(s=>`
       <option value="${s}" ${o.status===s?'selected':''}>${statusLabel(s)}</option>
      `).join('')}
     </select>
-    <button onclick="updateOrderStatus(${o.id})">Status Save</button>
+    <button onclick="updateOrderStatus('${String(o.id).replace(/'/g,'')}')">Status Save</button>
    </div>
   </div>
- `).join('');
+  `;
+ }).join('');
 }
 
 async function updateOrderStatus(id){
