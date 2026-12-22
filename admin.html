@@ -175,14 +175,13 @@ async function updateAdminPassword() {
   return;
  }
 
- recoveryMode = false;
- $('recoveryPanel').classList.add('hidden');
- $('loginPanel').classList.remove('hidden');
-
  await db.auth.signOut();
 
- loginMessage('নতুন Password সেট হয়েছে। এখন Login করো।');
-}
+recoveryMode = false;
+$('recoveryPanel').classList.add('hidden');
+$('loginPanel').classList.remove('hidden');
+loginMessage('নতুন Password সেট হয়েছে। এখন Login করো।');}
+
 async function login(){
  loginMessage('Login হচ্ছে...');
  const {data,error}=await db.auth.signInWithPassword({
